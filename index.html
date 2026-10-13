@@ -770,39 +770,127 @@
     .blow-msg.show { opacity: 1; }
 
     /* ======================================
-       MUSIC PLAYER
+       ASAKE MUSIC PLAYER
        ====================================== */
-    .music-toggle {
+    .music-player-bar {
       position: fixed;
       bottom: 2rem;
       right: 2rem;
-      z-index: 999;
-      width: 50px; height: 50px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.55rem 1.1rem;
+      background: rgba(10, 10, 16, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 136, 255, 0.35);
+      border-radius: 50px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 136, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .music-player-bar:hover {
+      border-color: #0088ff;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 136, 255, 0.4);
+    }
+
+    .vinyl-icon {
+      font-size: 1.4rem;
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+
+    .music-player-bar.playing .vinyl-icon {
+      animation: spinVinyl 3s linear infinite;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-info {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .music-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .music-artist {
+      font-size: 0.68rem;
+      color: #00e5ff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* Equalizer bars */
+    .equalizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      margin: 0 0.2rem;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      background: #0088ff;
+      border-radius: 2px;
+      transition: height 0.2s;
+    }
+
+    .music-player-bar.playing .eq-bar:nth-child(1) { animation: eqBounce 0.8s ease-in-out infinite alternate; background: #0088ff; }
+    .music-player-bar.playing .eq-bar:nth-child(2) { animation: eqBounce 1.1s ease-in-out infinite 0.2s alternate; background: #00e5ff; }
+    .music-player-bar.playing .eq-bar:nth-child(3) { animation: eqBounce 0.7s ease-in-out infinite 0.4s alternate; background: #ffd700; }
+    .music-player-bar.playing .eq-bar:nth-child(4) { animation: eqBounce 1.0s ease-in-out infinite 0.1s alternate; background: #9b59ff; }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 16px; }
+    }
+
+    .music-control-btn {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: rgba(0, 136, 255, 0.1);
-      border: 1px solid rgba(0, 136, 255, 0.3);
-      color: #0088ff;
-      font-size: 1.3rem;
-      cursor: pointer;
+      background: linear-gradient(135deg, #0088ff, #9b59ff);
+      border: none;
+      color: #fff;
+      font-size: 0.95rem;
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
       transition: all 0.3s;
-      backdrop-filter: blur(8px);
+      box-shadow: 0 0 15px rgba(0, 136, 255, 0.4);
     }
 
-    .music-toggle:hover {
-      background: rgba(0, 136, 255, 0.2);
-      box-shadow: 0 0 20px rgba(0, 136, 255, 0.3);
+    .music-control-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(0, 136, 255, 0.6);
     }
 
-    .music-toggle.playing {
-      animation: music-pulse 1.5s ease-in-out infinite;
+    .upload-song-btn {
+      background: transparent;
+      border: none;
+      color: #666;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 4px;
+      transition: color 0.3s;
     }
 
-    @keyframes music-pulse {
-      0%, 100% { box-shadow: 0 0 10px rgba(0, 136, 255, 0.2); }
-      50% { box-shadow: 0 0 25px rgba(0, 136, 255, 0.4); }
+    .upload-song-btn:hover {
+      color: #00e5ff;
     }
 
     /* ======================================
@@ -1012,11 +1100,28 @@
     Made with <span class="heart">♥</span> for Alhaji Med &mdash; October 21
   </footer>
 
-  <!-- MUSIC TOGGLE -->
-  <button class="music-toggle" id="music-toggle" onclick="toggleMusic()" title="Toggle Music">🎵</button>
+  <!-- ASAKE MUSIC PLAYER BAR -->
+  <div class="music-player-bar" id="music-player-bar">
+    <span class="vinyl-icon">💿</span>
+    <div class="music-info">
+      <span class="music-title" id="music-title">MMS (MCBH)</span>
+      <span class="music-artist">Asake 🎵</span>
+    </div>
+    <div class="equalizer" id="equalizer">
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+    <button class="music-control-btn" id="music-control-btn" onclick="toggleMusic()" title="Play / Pause">▶</button>
+    <button class="upload-song-btn" onclick="document.getElementById('audio-file-picker').click()" title="Select your MP3 file">📂</button>
+    <input type="file" id="audio-file-picker" accept="audio/*" style="display:none" onchange="handleUserAudio(event)" />
+  </div>
 
-  <!-- Background music — replace src with your own mp3 file -->
+  <!-- Background music — will load mcbh.mp3, asake.mp3, or birthday.mp3 from music/ -->
   <audio id="bg-music" loop preload="auto">
+    <source src="music/mcbh.mp3" type="audio/mpeg" />
+    <source src="music/asake.mp3" type="audio/mpeg" />
     <source src="music/birthday.mp3" type="audio/mpeg" />
   </audio>
 
@@ -1338,23 +1443,49 @@
 
 
     // ===========================================
-    //  BACKGROUND MUSIC
+    //  BACKGROUND MUSIC (Asake)
     // ===========================================
     const music = document.getElementById('bg-music');
-    const musicBtn = document.getElementById('music-toggle');
+    const playerBar = document.getElementById('music-player-bar');
+    const playBtn = document.getElementById('music-control-btn');
+    const musicTitle = document.getElementById('music-title');
     let musicPlaying = false;
 
     function toggleMusic() {
       if (musicPlaying) {
         music.pause();
-        musicBtn.classList.remove('playing');
-        musicBtn.textContent = '🎵';
+        playerBar.classList.remove('playing');
+        playBtn.textContent = '▶';
+        musicPlaying = false;
       } else {
-        music.play().catch(() => {});
-        musicBtn.classList.add('playing');
-        musicBtn.textContent = '🔊';
+        const playPromise = music.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            playerBar.classList.add('playing');
+            playBtn.textContent = '⏸';
+            musicPlaying = true;
+          }).catch(error => {
+            // Local file not detected yet in music/ folder
+            alert("🎵 To play your Asake track:\n\n1. Drop your song into the 'music/' folder (name it mcbh.mp3 or asake.mp3)\nOR\n2. Click the folder icon 📂 on the player to select the MP3 from your computer directly!");
+            document.getElementById('audio-file-picker').click();
+          });
+        }
       }
-      musicPlaying = !musicPlaying;
+    }
+
+    function handleUserAudio(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const fileURL = URL.createObjectURL(file);
+        music.src = fileURL;
+        const cleanName = file.name.replace(/\.[^/.]+$/, "").substring(0, 22);
+        musicTitle.textContent = cleanName;
+        music.play().then(() => {
+          playerBar.classList.add('playing');
+          playBtn.textContent = '⏸';
+          musicPlaying = true;
+        }).catch(() => {});
+      }
     }
   </script>
 
