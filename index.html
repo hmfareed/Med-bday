@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🎂 Happy Birthday Alhaji Med!</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet" />
   <style>
     /* ======================================
        CSS RESET & BASE
@@ -155,17 +155,20 @@
     }
 
     .hero-name {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(3.8rem, 8vw, 7.5rem);
-      background: linear-gradient(135deg, #44aaff 0%, #0088ff 50%, #9b59ff 100%);
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(3.2rem, 7.5vw, 6.4rem);
+      background: linear-gradient(135deg, #ffffff 0%, #44aaff 30%, #0088ff 70%, #9b59ff 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      filter: drop-shadow(0 0 30px rgba(0, 136, 255, 0.35));
+      filter: drop-shadow(0 0 30px rgba(0, 136, 255, 0.4));
       line-height: 1.15;
       margin: 0.2rem 0 1rem;
       min-height: 4rem;
       text-align: left;
+      letter-spacing: -0.5px;
     }
 
     .type-cursor {
@@ -246,18 +249,167 @@
       position: relative;
     }
 
+    /* Multi-color frame glow */
     .hero-image-card {
       position: relative;
       border-radius: 24px;
       padding: 5px;
-      background: linear-gradient(135deg, rgba(0, 136, 255, 0.7), rgba(155, 89, 255, 0.5), rgba(0, 230, 118, 0.3));
-      box-shadow: 0 15px 45px rgba(0, 136, 255, 0.25), 0 0 60px rgba(0, 136, 255, 0.15);
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: frameColorCycle 6s linear infinite;
+      transition: transform 0.4s ease;
     }
 
     .hero-image-card:hover {
       transform: translateY(-6px) scale(1.02);
-      box-shadow: 0 25px 60px rgba(0, 136, 255, 0.4), 0 0 90px rgba(155, 89, 255, 0.3);
+      filter: brightness(1.08);
+    }
+
+    @keyframes frameColorCycle {
+      0% {
+        background: linear-gradient(135deg, #0088ff, #00e5ff, #0055ff);
+        box-shadow: 0 0 35px rgba(0, 136, 255, 0.55), 0 0 70px rgba(0, 136, 255, 0.25);
+      }
+      20% {
+        background: linear-gradient(135deg, #9b59ff, #b347ff, #7300e6);
+        box-shadow: 0 0 35px rgba(155, 89, 255, 0.55), 0 0 70px rgba(155, 89, 255, 0.25);
+      }
+      40% {
+        background: linear-gradient(135deg, #ff3344, #ff1744, #cc0000);
+        box-shadow: 0 0 35px rgba(255, 51, 68, 0.55), 0 0 70px rgba(255, 51, 68, 0.25);
+      }
+      60% {
+        background: linear-gradient(135deg, #ffd700, #ffea00, #ff9100);
+        box-shadow: 0 0 35px rgba(255, 215, 0, 0.55), 0 0 70px rgba(255, 215, 0, 0.25);
+      }
+      80% {
+        background: linear-gradient(135deg, #00e676, #00ff88, #00b34d);
+        box-shadow: 0 0 35px rgba(0, 230, 118, 0.55), 0 0 70px rgba(0, 230, 118, 0.25);
+      }
+      100% {
+        background: linear-gradient(135deg, #0088ff, #00e5ff, #0055ff);
+        box-shadow: 0 0 35px rgba(0, 136, 255, 0.55), 0 0 70px rgba(0, 136, 255, 0.25);
+      }
+    }
+
+    /* Floating Balloons around portrait */
+    .balloons-container {
+      position: absolute;
+      top: -30px;
+      left: -40px;
+      width: calc(100% + 80px);
+      height: calc(100% + 60px);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .balloon {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 52px;
+      height: 66px;
+      animation: balloonFloat 3s ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+      transition: transform 2s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 2s ease;
+      filter: drop-shadow(0 10px 16px rgba(0,0,0,0.6));
+    }
+
+    .balloon-body {
+      width: 100%;
+      height: 100%;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      position: relative;
+    }
+
+    .balloon-body::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 5px;
+      border-radius: 2px;
+      background: inherit;
+    }
+
+    .balloon-body::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 10px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: rotate(-25deg);
+    }
+
+    .balloon-string {
+      position: absolute;
+      top: 68px;
+      left: 50%;
+      width: 1.5px;
+      height: 48px;
+      background: rgba(255, 255, 255, 0.4);
+      transform-origin: top center;
+      animation: stringWave 2.5s ease-in-out infinite alternate;
+    }
+
+    .balloon.b-blue .balloon-body   { background: radial-gradient(circle at 35% 35%, #80c0ff, #0088ff, #004499); }
+    .balloon.b-gold .balloon-body   { background: radial-gradient(circle at 35% 35%, #fff280, #ffd700, #b38600); }
+    .balloon.b-red .balloon-body    { background: radial-gradient(circle at 35% 35%, #ff8080, #ff2233, #990011); }
+    .balloon.b-purple .balloon-body { background: radial-gradient(circle at 35% 35%, #d180ff, #b347ff, #5900b3); }
+    .balloon.b-green .balloon-body  { background: radial-gradient(circle at 35% 35%, #80ffaa, #00e676, #00803b); }
+    .balloon.b-pink .balloon-body   { background: radial-gradient(circle at 35% 35%, #ffa6cc, #ff2a85, #b3004b); }
+    .balloon.b-cyan .balloon-body   { background: radial-gradient(circle at 35% 35%, #b3ffff, #00e5ff, #007799); }
+
+    @keyframes balloonFloat {
+      0%   { transform: translateY(0px) rotate(-3deg); }
+      100% { transform: translateY(-16px) rotate(4deg); }
+    }
+
+    @keyframes stringWave {
+      0%   { transform: rotate(-8deg); }
+      100% { transform: rotate(8deg); }
+    }
+
+    /* Scatter & fly away animation triggered after 5 seconds */
+    .balloons-container.scatter .balloon:nth-child(1) { transform: translate(-380px, -850px) rotate(-45deg) scale(0.4); opacity: 0; }
+    .balloons-container.scatter .balloon:nth-child(2) { transform: translate(400px, -900px) rotate(50deg) scale(0.4); opacity: 0; }
+    .balloons-container.scatter .balloon:nth-child(3) { transform: translate(-480px, -600px) rotate(-65deg) scale(0.4); opacity: 0; }
+    .balloons-container.scatter .balloon:nth-child(4) { transform: translate(480px, -650px) rotate(55deg) scale(0.4); opacity: 0; }
+    .balloons-container.scatter .balloon:nth-child(5) { transform: translate(-320px, -750px) rotate(-30deg) scale(0.4); opacity: 0; }
+    .balloons-container.scatter .balloon:nth-child(6) { transform: translate(350px, -800px) rotate(40deg) scale(0.4); opacity: 0; }
+    .balloons-container.scatter .balloon:nth-child(7) { transform: translate(60px, -950px) rotate(15deg) scale(0.3); opacity: 0; }
+
+    /* Cheer Tapes (Streamers) falling for 3 seconds */
+    .cheer-tape {
+      position: fixed;
+      top: -70px;
+      z-index: 9998;
+      width: var(--width, 8px);
+      height: var(--height, 55px);
+      background: var(--tape-color);
+      border-radius: 4px;
+      pointer-events: none;
+      box-shadow: 0 0 12px var(--glow-color);
+      animation: cheerTapeFall var(--duration, 2.5s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes cheerTapeFall {
+      0% {
+        transform: translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(var(--init-rot, 0deg));
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(50vh) rotateX(720deg) rotateY(360deg) rotateZ(calc(var(--init-rot, 0deg) + 180deg)) scaleX(0.7);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(115vh) rotateX(1440deg) rotateY(720deg) rotateZ(calc(var(--init-rot, 0deg) + 360deg)) scaleX(0.5);
+        opacity: 0;
+      }
     }
 
     .hero-portrait {
@@ -749,6 +901,38 @@
         </div>
       </div>
       <div class="hero-image-wrapper">
+        <!-- Floating Balloons around portrait -->
+        <div class="balloons-container" id="balloons-container">
+          <div class="balloon b-blue" style="--x: -35px; --y: -25px; --delay: 0s;">
+            <div class="balloon-body"></div>
+            <div class="balloon-string"></div>
+          </div>
+          <div class="balloon b-gold" style="--x: 320px; --y: -20px; --delay: 0.4s;">
+            <div class="balloon-body"></div>
+            <div class="balloon-string"></div>
+          </div>
+          <div class="balloon b-red" style="--x: -45px; --y: 180px; --delay: 0.7s;">
+            <div class="balloon-body"></div>
+            <div class="balloon-string"></div>
+          </div>
+          <div class="balloon b-purple" style="--x: 335px; --y: 160px; --delay: 0.3s;">
+            <div class="balloon-body"></div>
+            <div class="balloon-string"></div>
+          </div>
+          <div class="balloon b-green" style="--x: -25px; --y: 350px; --delay: 0.9s;">
+            <div class="balloon-body"></div>
+            <div class="balloon-string"></div>
+          </div>
+          <div class="balloon b-pink" style="--x: 315px; --y: 330px; --delay: 0.5s;">
+            <div class="balloon-body"></div>
+            <div class="balloon-string"></div>
+          </div>
+          <div class="balloon b-cyan" style="--x: 145px; --y: -45px; --delay: 0.2s;">
+            <div class="balloon-body"></div>
+            <div class="balloon-string"></div>
+          </div>
+        </div>
+
         <div class="hero-image-card">
           <img src="photos/pic1.jpg" alt="Alhaji Med" class="hero-portrait" />
           <div class="hero-image-badge">👑 Birthday King</div>
@@ -946,10 +1130,66 @@
       }
     }
 
+    // ===========================================
+    //  CHEER TAPES (Falling Streamers for 3s)
+    // ===========================================
+    function startCheerTapes() {
+      const tapeColors = [
+        { bg: 'linear-gradient(180deg, #0088ff, #00e5ff)', glow: 'rgba(0,136,255,0.45)' },
+        { bg: 'linear-gradient(180deg, #ffd700, #ff9100)', glow: 'rgba(255,215,0,0.45)' },
+        { bg: 'linear-gradient(180deg, #ff1a1a, #ff2a85)', glow: 'rgba(255,26,26,0.45)' },
+        { bg: 'linear-gradient(180deg, #00e676, #00c853)', glow: 'rgba(0,230,118,0.45)' },
+        { bg: 'linear-gradient(180deg, #b347ff, #9b59ff)', glow: 'rgba(179,71,255,0.45)' },
+        { bg: 'linear-gradient(180deg, #ffffff, #e0e0e0)', glow: 'rgba(255,255,255,0.45)' },
+      ];
+
+      const interval = setInterval(() => {
+        for (let i = 0; i < 4; i++) {
+          const tape = document.createElement('div');
+          tape.className = 'cheer-tape';
+          const c = tapeColors[Math.floor(Math.random() * tapeColors.length)];
+          tape.style.setProperty('--tape-color', c.bg);
+          tape.style.setProperty('--glow-color', c.glow);
+          tape.style.setProperty('--width', (Math.random() * 6 + 6) + 'px');
+          tape.style.setProperty('--height', (Math.random() * 35 + 40) + 'px');
+          tape.style.setProperty('--init-rot', (Math.random() * 360) + 'deg');
+          tape.style.setProperty('--duration', (Math.random() * 1.5 + 2) + 's');
+          tape.style.left = (Math.random() * 100) + 'vw';
+          document.body.appendChild(tape);
+          setTimeout(() => tape.remove(), 3600);
+        }
+      }, 90);
+
+      // Stop spawning after exactly 3 seconds
+      setTimeout(() => {
+        clearInterval(interval);
+      }, 3000);
+    }
+
+
+    // ===========================================
+    //  BALLOONS SCATTER (Fly Away after 5s)
+    // ===========================================
+    function scheduleBalloonScatter() {
+      setTimeout(() => {
+        const container = document.getElementById('balloons-container');
+        if (container) {
+          container.classList.add('scatter');
+          setTimeout(() => container.remove(), 2500);
+        }
+      }, 5000);
+    }
+
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => setTimeout(typeGreeting, 350));
+      document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(typeGreeting, 350);
+        startCheerTapes();
+        scheduleBalloonScatter();
+      });
     } else {
       setTimeout(typeGreeting, 350);
+      startCheerTapes();
+      scheduleBalloonScatter();
     }
 
 
