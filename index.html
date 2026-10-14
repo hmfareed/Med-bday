@@ -675,83 +675,334 @@
     }
 
     /* ======================================
-       CANDLE SECTION
+       CANDLE & REALISTIC 3D ROYAL CAKE
        ====================================== */
     #candle {
-      background: radial-gradient(ellipse at 50% 70%, rgba(255, 150, 0, 0.06) 0%, transparent 60%);
+      background: radial-gradient(ellipse at 50% 65%, rgba(0, 136, 255, 0.12) 0%, rgba(255, 215, 0, 0.04) 40%, transparent 70%);
+      padding: 6rem 1.5rem 5rem;
+    }
+
+    .cake-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .cake-ritual-badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ff4d79;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 0.6rem;
+    }
+
+    .cake-main-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      text-shadow: 0 0 35px rgba(0, 136, 255, 0.45);
+    }
+
+    .cake-highlight {
+      color: #ffd700;
+      text-shadow: 0 0 30px rgba(255, 215, 0, 0.65), 0 0 60px rgba(255, 215, 0, 0.35);
+    }
+
+    .cake-subtitle {
+      color: #a0aec0;
+      font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.6;
     }
 
     .candle-scene {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.5rem;
+      position: relative;
     }
 
-    .cake-emoji {
-      font-size: 8rem;
-      filter: drop-shadow(0 0 40px rgba(255, 150, 0, 0.4));
-      transition: filter 0.5s;
+    /* 3D Realistic Royal Cake Assembly */
+    .royal-cake-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 1rem;
+      margin-bottom: 2.5rem;
+      user-select: none;
+    }
+
+    /* Candle Assembly */
+    .candle-assembly {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: -4px;
+      z-index: 6;
+    }
+
+    .candle-flame-wrapper {
+      position: relative;
+      height: 52px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
     }
 
     .candle-flame {
-      width: 20px; height: 40px;
-      background: radial-gradient(ellipse, #fff7a0, #ff9500, #ff4500);
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      animation: flame-dance 0.5s ease-in-out infinite alternate;
-      margin-bottom: -0.5rem;
-      filter: drop-shadow(0 0 15px #ff9500) drop-shadow(0 0 30px #ff4500);
-      transition: all 0.5s;
+      position: relative;
+      width: 24px;
+      height: 48px;
+      background: radial-gradient(ellipse at 50% 80%, #ffffff 0%, #fff275 25%, #ff9900 65%, #ff4500 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      filter: drop-shadow(0 0 16px #ffaa00) drop-shadow(0 0 35px rgba(255, 170, 0, 0.85)) drop-shadow(0 0 60px rgba(255, 136, 0, 0.5));
+      animation: realisticFlame 0.6s infinite alternate ease-in-out;
+      transform-origin: center bottom;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .candle-flame .flame-inner {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 22px;
+      background: radial-gradient(ellipse at center, #ffffff 40%, #fff7a0 85%, transparent 100%);
+      border-radius: 50% 50% 40% 40%;
+      opacity: 0.95;
+    }
+
+    @keyframes realisticFlame {
+      0% {
+        transform: scale(1) rotate(-2deg) skewX(-2deg);
+        filter: drop-shadow(0 0 14px #ffaa00) drop-shadow(0 0 30px rgba(255, 170, 0, 0.75));
+      }
+      50% {
+        transform: scale(1.04, 0.96) rotate(1deg) skewX(1deg);
+      }
+      100% {
+        transform: scale(0.97, 1.05) rotate(3deg) skewX(3deg);
+        filter: drop-shadow(0 0 20px #ffbb00) drop-shadow(0 0 45px rgba(255, 170, 0, 0.95));
+      }
     }
 
     .candle-flame.blown-out {
-      width: 8px; height: 8px;
-      background: #555;
-      filter: none;
-      animation: none;
-      opacity: 0.3;
+      opacity: 0;
+      transform: scale(0.1) translateY(-25px);
+      filter: blur(8px);
+      pointer-events: none;
     }
 
-    @keyframes flame-dance {
-      0% { transform: scaleX(1) rotate(-3deg); }
-      100% { transform: scaleX(0.85) rotate(3deg); }
+    .candle-wick {
+      width: 3.5px;
+      height: 10px;
+      background: #1a1a1a;
+      border-radius: 2px 2px 0 0;
+      margin-bottom: -1px;
     }
 
-    .blow-btn {
-      padding: 1rem 3rem;
+    .realistic-candle {
+      width: 22px;
+      height: 60px;
+      border-radius: 4px 4px 2px 2px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #0088ff,
+        #0088ff 7px,
+        #ffffff 7px,
+        #ffffff 14px
+      );
+      box-shadow: inset -4px 0 6px rgba(0, 0, 0, 0.4), inset 4px 0 6px rgba(255, 255, 255, 0.5), 0 0 15px rgba(0, 136, 255, 0.45);
+    }
+
+    /* Top Tier (OCT 21) */
+    .cake-tier-top {
+      position: relative;
+      width: 220px;
+      height: 80px;
+      border-radius: 18px 18px 12px 12px;
+      background: linear-gradient(180deg, #0088ff 0%, #004ecc 50%, #002b80 100%);
+      border: 2px solid #00d2ff;
+      box-shadow: 0 0 25px rgba(0, 210, 255, 0.55), inset 0 0 15px rgba(0, 210, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .tier-frosting-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: linear-gradient(180deg, #fff580 0%, #ffd700 70%, #d4a000 100%);
+      border-radius: 16px 16px 6px 6px;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.8);
+    }
+
+    .tier-body-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 56px;
+      width: 100%;
+    }
+
+    .cake-date-badge {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.9rem;
-      text-transform: uppercase;
+      font-size: 0.95rem;
+      font-weight: 800;
       letter-spacing: 3px;
-      color: #fff;
-      background: linear-gradient(135deg, #0088ff, #9b59ff);
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.8), 0 0 20px rgba(0, 229, 255, 0.6);
+    }
+
+    /* Bottom Tier (Alhaji Med) */
+    .cake-tier-bottom {
+      position: relative;
+      width: 330px;
+      height: 105px;
+      margin-top: -6px;
+      border-radius: 20px 20px 14px 14px;
+      background: radial-gradient(circle at 50% 60%, rgba(138, 43, 226, 0.45) 0%, transparent 75%),
+                  linear-gradient(180deg, #0b1c4d 0%, #080d2b 60%, #030514 100%);
+      border: 2.5px solid #00d2ff;
+      box-shadow: 0 0 35px rgba(0, 210, 255, 0.6), inset 0 0 25px rgba(0, 210, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .tier-frosting-bottom {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: linear-gradient(180deg, #00d2ff 0%, #0088ff 100%);
+      box-shadow: 0 2px 10px rgba(0, 210, 255, 0.6);
+    }
+
+    .cake-name-calligraphy {
+      font-family: 'Alex Brush', cursive;
+      font-size: 3.1rem;
+      font-weight: 400;
+      background: linear-gradient(135deg, #b3f2ff 0%, #00e5ff 50%, #44aaff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.85)) drop-shadow(0 0 25px rgba(155, 89, 255, 0.5));
+      transform: translateY(2px);
+    }
+
+    /* Golden Cake Platter */
+    .cake-stand-platter {
+      width: 385px;
+      height: 18px;
+      margin-top: -4px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffe066 0%, #d4a017 55%, #806000 100%);
+      box-shadow: 0 6px 25px rgba(255, 215, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.7);
+      z-index: 3;
+    }
+
+    .cake-ambient-glow {
+      position: absolute;
+      bottom: -25px;
+      width: 340px;
+      height: 50px;
+      background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.45) 0%, rgba(0, 210, 255, 0.25) 50%, transparent 75%);
+      filter: blur(16px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Royal Blow Button */
+    .royal-blow-btn {
+      padding: 1.15rem 3.5rem;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #000000;
+      background: linear-gradient(180deg, #00e5ff 0%, #0099ff 100%);
       border: none;
       border-radius: 50px;
       cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: 0 0 25px rgba(0, 136, 255, 0.3);
+      box-shadow: 0 0 35px #00d2ff, 0 4px 18px rgba(0, 0, 0, 0.6);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .blow-btn:hover {
+    .royal-blow-btn:hover {
       transform: scale(1.05);
-      box-shadow: 0 0 40px rgba(0, 136, 255, 0.5);
+      box-shadow: 0 0 50px #00e5ff, 0 8px 25px rgba(0, 0, 0, 0.8);
     }
 
-    .blow-btn:disabled {
-      opacity: 0.4;
-      cursor: default;
+    .royal-blow-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
       transform: none;
+      background: #444;
+      color: #888;
+      box-shadow: none;
     }
 
     .blow-msg {
-      font-size: 1.1rem;
-      color: #0088ff;
-      margin-top: 1rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffd700;
+      margin-top: 1.5rem;
+      text-align: center;
       opacity: 0;
-      transition: opacity 0.6s;
+      transform: translateY(10px);
+      transition: all 0.6s ease;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
     }
 
-    .blow-msg.show { opacity: 1; }
+    .blow-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smoke animation upon blowing candle */
+    .candle-smoke {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      background: rgba(220, 220, 220, 0.65);
+      border-radius: 50%;
+      filter: blur(4px);
+      pointer-events: none;
+      z-index: 9999;
+      animation: smokeRise 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes smokeRise {
+      0% {
+        transform: translate(0, 0) scale(0.6);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate(var(--dx, 10px), -90px) scale(3.5);
+        opacity: 0;
+      }
+    }
 
     /* ======================================
        ASAKE MUSIC PLAYER
@@ -938,10 +1189,14 @@
       nav a { font-size: 0.7rem; letter-spacing: 1px; }
       .countdown-box { width: 100px; height: 110px; }
       .countdown-box .number { font-size: 2.2rem; }
-      .cake-emoji { font-size: 5rem; }
-      .hero-portrait {
-        width: 240px;
-        height: 300px;
+      .hero-portrait { width: 240px; height: 300px; }
+      .royal-cake-wrapper { transform: scale(0.85); transform-origin: center; }
+      .cake-main-title { font-size: 1.8rem; }
+      .royal-blow-btn { padding: 1rem 2.2rem; font-size: 0.85rem; }
+    }
+
+    @media (max-width: 420px) {
+      .royal-cake-wrapper { transform: scale(0.72); }
     }
   </style>
 </head>
@@ -1065,14 +1320,51 @@
   </section>
 
   <!-- ============================
-       CANDLE / CAKE
+       CANDLE / REALISTIC 3D ROYAL CAKE
        ============================ -->
   <section id="candle">
-    <h2 class="section-title">Make a Wish 🕯️</h2>
+    <div class="cake-header">
+      <span class="cake-ritual-badge">🎂 ROYAL BIRTHDAY RITUAL</span>
+      <h2 class="cake-main-title">MAKE A <span class="cake-highlight">BIRTHDAY WISH</span></h2>
+      <p class="cake-subtitle">Close your eyes, make a big wish for your new chapter, and blow out the royal candle!</p>
+    </div>
+
     <div class="candle-scene">
-      <div class="candle-flame" id="candle-flame"></div>
-      <div class="cake-emoji" id="cake-emoji">🎂</div>
-      <button class="blow-btn" id="blow-btn" onclick="blowCandle()">🌬️ Blow the Candle</button>
+      <div class="royal-cake-wrapper">
+        <!-- Striped Candle Assembly -->
+        <div class="candle-assembly">
+          <div class="candle-flame-wrapper">
+            <div class="candle-flame" id="candle-flame">
+              <div class="flame-inner"></div>
+            </div>
+          </div>
+          <div class="candle-wick"></div>
+          <div class="realistic-candle"></div>
+        </div>
+
+        <!-- Top Tier (OCT 21) -->
+        <div class="cake-tier cake-tier-top">
+          <div class="tier-frosting-top"></div>
+          <div class="tier-body-top">
+            <span class="cake-date-badge">OCT 21</span>
+          </div>
+        </div>
+
+        <!-- Bottom Tier (Alhaji Med) -->
+        <div class="cake-tier cake-tier-bottom">
+          <div class="tier-frosting-bottom"></div>
+          <div class="tier-body-bottom">
+            <span class="cake-name-calligraphy">Alhaji Med</span>
+          </div>
+        </div>
+
+        <!-- Golden Cake Stand / Platter -->
+        <div class="cake-stand-platter"></div>
+        <!-- Ambient Underglow -->
+        <div class="cake-ambient-glow"></div>
+      </div>
+
+      <button class="royal-blow-btn" id="blow-btn" onclick="blowCandle()">🌬️ BLOW THE CANDLE</button>
       <p class="blow-msg" id="blow-msg">🎉 Happy Birthday Alhaji Med! Your wish has been sent to the universe! 🌌</p>
     </div>
   </section>
@@ -1390,14 +1682,32 @@
       const btn = document.getElementById('blow-btn');
       const msg = document.getElementById('blow-msg');
 
-      flame.classList.add('blown-out');
+      if (flame) {
+        flame.classList.add('blown-out');
+        const rect = flame.getBoundingClientRect();
+        spawnSmoke(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+
       btn.disabled = true;
       btn.textContent = '✨ Wish Sent!';
 
       setTimeout(() => {
         msg.classList.add('show');
         launchConfetti();
-      }, 600);
+      }, 500);
+    }
+
+    function spawnSmoke(x, y) {
+      for (let i = 0; i < 8; i++) {
+        const smoke = document.createElement('div');
+        smoke.className = 'candle-smoke';
+        smoke.style.left = (x - 7) + 'px';
+        smoke.style.top = (y - 7) + 'px';
+        smoke.style.setProperty('--dx', (Math.random() * 50 - 25) + 'px');
+        smoke.style.setProperty('--delay', (i * 0.08) + 's');
+        document.body.appendChild(smoke);
+        setTimeout(() => smoke.remove(), 2200);
+      }
     }
 
     function launchConfetti() {
