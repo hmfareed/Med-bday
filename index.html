@@ -456,91 +456,117 @@
 
     .countdown-boxes {
       display: flex;
-      gap: 1.5rem;
+      gap: 2rem;
       flex-wrap: wrap;
       justify-content: center;
+      max-width: 1050px;
+      width: 100%;
+      margin: 0 auto;
     }
 
     .countdown-box {
-      width: 130px; height: 140px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
+      width: 195px;
+      height: 205px;
+      background: rgba(12, 18, 30, 0.75);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: all 0.4s;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
     }
 
     /* Days - Blue */
-    .countdown-box.box-days { border-color: rgba(0, 136, 255, 0.25); }
+    .countdown-box.box-days {
+      border-color: rgba(0, 136, 255, 0.4);
+      box-shadow: 0 0 30px rgba(0, 136, 255, 0.2), 0 10px 35px rgba(0, 0, 0, 0.7);
+    }
     .countdown-box.box-days:hover {
-      border-color: #0088ff;
-      box-shadow: 0 0 30px rgba(0, 136, 255, 0.3);
-      transform: translateY(-4px);
+      border-color: #00e5ff;
+      box-shadow: 0 0 50px rgba(0, 136, 255, 0.55), 0 15px 40px rgba(0, 0, 0, 0.9);
+      transform: translateY(-8px) scale(1.03);
     }
     .countdown-box .number.num-days {
-      background: linear-gradient(180deg, #ffffff, #0088ff);
+      background: linear-gradient(180deg, #ffffff 10%, #66b8ff 50%, #0088ff 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(0, 136, 255, 0.6));
     }
 
     /* Hours - Yellow / Gold */
-    .countdown-box.box-hours { border-color: rgba(255, 215, 0, 0.25); }
+    .countdown-box.box-hours {
+      border-color: rgba(255, 215, 0, 0.4);
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.2), 0 10px 35px rgba(0, 0, 0, 0.7);
+    }
     .countdown-box.box-hours:hover {
       border-color: #ffd700;
-      box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
-      transform: translateY(-4px);
+      box-shadow: 0 0 50px rgba(255, 215, 0, 0.55), 0 15px 40px rgba(0, 0, 0, 0.9);
+      transform: translateY(-8px) scale(1.03);
     }
     .countdown-box .number.num-hours {
-      background: linear-gradient(180deg, #ffffff, #ffd700);
+      background: linear-gradient(180deg, #ffffff 10%, #ffea80 50%, #ffd700 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.6));
     }
 
     /* Minutes - Emerald Green */
-    .countdown-box.box-mins { border-color: rgba(0, 230, 118, 0.25); }
+    .countdown-box.box-mins {
+      border-color: rgba(0, 230, 118, 0.4);
+      box-shadow: 0 0 30px rgba(0, 230, 118, 0.2), 0 10px 35px rgba(0, 0, 0, 0.7);
+    }
     .countdown-box.box-mins:hover {
       border-color: #00e676;
-      box-shadow: 0 0 30px rgba(0, 230, 118, 0.3);
-      transform: translateY(-4px);
+      box-shadow: 0 0 50px rgba(0, 230, 118, 0.55), 0 15px 40px rgba(0, 0, 0, 0.9);
+      transform: translateY(-8px) scale(1.03);
     }
     .countdown-box .number.num-mins {
-      background: linear-gradient(180deg, #ffffff, #00e676);
+      background: linear-gradient(180deg, #ffffff 10%, #80ffbe 50%, #00e676 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(0, 230, 118, 0.6));
     }
 
     /* Seconds - Fiery Red */
-    .countdown-box.box-secs { border-color: rgba(255, 51, 68, 0.25); }
+    .countdown-box.box-secs {
+      border-color: rgba(255, 51, 68, 0.4);
+      box-shadow: 0 0 30px rgba(255, 51, 68, 0.2), 0 10px 35px rgba(0, 0, 0, 0.7);
+    }
     .countdown-box.box-secs:hover {
       border-color: #ff3344;
-      box-shadow: 0 0 30px rgba(255, 51, 68, 0.3);
-      transform: translateY(-4px);
+      box-shadow: 0 0 50px rgba(255, 51, 68, 0.55), 0 15px 40px rgba(0, 0, 0, 0.9);
+      transform: translateY(-8px) scale(1.03);
     }
     .countdown-box .number.num-secs {
-      background: linear-gradient(180deg, #ffffff, #ff3344);
+      background: linear-gradient(180deg, #ffffff 10%, #ff8591 50%, #ff3344 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      filter: drop-shadow(0 0 18px rgba(255, 51, 68, 0.6));
     }
 
     .countdown-box .number {
       font-family: 'Orbitron', sans-serif;
-      font-size: 3rem;
+      font-size: clamp(3.8rem, 5.5vw, 5rem);
       font-weight: 900;
+      line-height: 1;
+      letter-spacing: 2px;
     }
 
     .countdown-box .label {
-      font-size: 0.75rem;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 3px;
-      color: #666;
-      margin-top: 0.3rem;
+      letter-spacing: 4px;
+      color: #8892b0;
+      margin-top: 0.8rem;
     }
 
     .birthday-reached {
@@ -1187,8 +1213,10 @@
     @media (max-width: 600px) {
       nav { gap: 0.8rem; padding: 0.8rem 1rem; }
       nav a { font-size: 0.7rem; letter-spacing: 1px; }
-      .countdown-box { width: 100px; height: 110px; }
-      .countdown-box .number { font-size: 2.2rem; }
+      .countdown-boxes { gap: 1rem; }
+      .countdown-box { width: calc(50% - 0.75rem); max-width: 170px; height: 165px; border-radius: 20px; }
+      .countdown-box .number { font-size: 3.2rem; }
+      .countdown-box .label { font-size: 0.8rem; letter-spacing: 2.5px; }
       .hero-portrait { width: 240px; height: 300px; }
       .royal-cake-wrapper { transform: scale(0.85); transform-origin: center; }
       .cake-main-title { font-size: 1.8rem; }
@@ -1196,6 +1224,8 @@
     }
 
     @media (max-width: 420px) {
+      .countdown-box { height: 145px; }
+      .countdown-box .number { font-size: 2.7rem; }
       .royal-cake-wrapper { transform: scale(0.72); }
     }
   </style>
