@@ -375,14 +375,7 @@
       100% { transform: rotate(8deg); }
     }
 
-    /* Scatter & fly away animation triggered after 5 seconds */
-    .balloons-container.scatter .balloon:nth-child(1) { transform: translate(-380px, -850px) rotate(-45deg) scale(0.4); opacity: 0; }
-    .balloons-container.scatter .balloon:nth-child(2) { transform: translate(400px, -900px) rotate(50deg) scale(0.4); opacity: 0; }
-    .balloons-container.scatter .balloon:nth-child(3) { transform: translate(-480px, -600px) rotate(-65deg) scale(0.4); opacity: 0; }
-    .balloons-container.scatter .balloon:nth-child(4) { transform: translate(480px, -650px) rotate(55deg) scale(0.4); opacity: 0; }
-    .balloons-container.scatter .balloon:nth-child(5) { transform: translate(-320px, -750px) rotate(-30deg) scale(0.4); opacity: 0; }
-    .balloons-container.scatter .balloon:nth-child(6) { transform: translate(350px, -800px) rotate(40deg) scale(0.4); opacity: 0; }
-    .balloons-container.scatter .balloon:nth-child(7) { transform: translate(60px, -950px) rotate(15deg) scale(0.3); opacity: 0; }
+
 
     /* Cheer Tapes (Streamers) falling for 3 seconds */
     .cheer-tape {
@@ -958,7 +951,6 @@
       .hero-portrait {
         width: 240px;
         height: 300px;
-      }
     }
   </style>
 </head>
@@ -1114,15 +1106,12 @@
       <div class="eq-bar"></div>
     </div>
     <button class="music-control-btn" id="music-control-btn" onclick="toggleMusic()" title="Play / Pause">▶</button>
-    <button class="upload-song-btn" onclick="document.getElementById('audio-file-picker').click()" title="Select your MP3 file">📂</button>
-    <input type="file" id="audio-file-picker" accept="audio/*" style="display:none" onchange="handleUserAudio(event)" />
   </div>
 
-  <!-- Background music — will load mcbh.mp3, asake.mp3, or birthday.mp3 from music/ -->
-  <audio id="bg-music" loop preload="auto">
+  <!-- Background music — loads mcbh.mp3 automatically from music/ folder -->
+  <audio id="bg-music" loop preload="auto" autoplay playsinline>
     <source src="music/mcbh.mp3" type="audio/mpeg" />
-    <source src="music/asake.mp3" type="audio/mpeg" />
-    <source src="music/birthday.mp3" type="audio/mpeg" />
+    <source src="music/mcbh.mp3.mp3" type="audio/mpeg" />
   </audio>
 
   <!-- ============================
@@ -1238,9 +1227,9 @@
     }
 
     // ===========================================
-    //  CHEER TAPES (Falling Streamers for 3s)
+    //  CHEER TAPES (Continuous Falling Streamers)
     // ===========================================
-    function startCheerTapes() {
+    function spawnCheerTape() {
       const tapeColors = [
         { bg: 'linear-gradient(180deg, #0088ff, #00e5ff)', glow: 'rgba(0,136,255,0.45)' },
         { bg: 'linear-gradient(180deg, #ffd700, #ff9100)', glow: 'rgba(255,215,0,0.45)' },
@@ -1250,53 +1239,41 @@
         { bg: 'linear-gradient(180deg, #ffffff, #e0e0e0)', glow: 'rgba(255,255,255,0.45)' },
       ];
 
-      const interval = setInterval(() => {
-        for (let i = 0; i < 4; i++) {
-          const tape = document.createElement('div');
-          tape.className = 'cheer-tape';
-          const c = tapeColors[Math.floor(Math.random() * tapeColors.length)];
-          tape.style.setProperty('--tape-color', c.bg);
-          tape.style.setProperty('--glow-color', c.glow);
-          tape.style.setProperty('--width', (Math.random() * 6 + 6) + 'px');
-          tape.style.setProperty('--height', (Math.random() * 35 + 40) + 'px');
-          tape.style.setProperty('--init-rot', (Math.random() * 360) + 'deg');
-          tape.style.setProperty('--duration', (Math.random() * 1.5 + 2) + 's');
-          tape.style.left = (Math.random() * 100) + 'vw';
-          document.body.appendChild(tape);
-          setTimeout(() => tape.remove(), 3600);
-        }
-      }, 90);
-
-      // Stop spawning after exactly 3 seconds
-      setTimeout(() => {
-        clearInterval(interval);
-      }, 3000);
+      const tape = document.createElement('div');
+      tape.className = 'cheer-tape';
+      const c = tapeColors[Math.floor(Math.random() * tapeColors.length)];
+      tape.style.setProperty('--tape-color', c.bg);
+      tape.style.setProperty('--glow-color', c.glow);
+      tape.style.setProperty('--width', (Math.random() * 6 + 6) + 'px');
+      tape.style.setProperty('--height', (Math.random() * 35 + 40) + 'px');
+      tape.style.setProperty('--init-rot', (Math.random() * 360) + 'deg');
+      tape.style.setProperty('--duration', (Math.random() * 1.5 + 2) + 's');
+      tape.style.left = (Math.random() * 100) + 'vw';
+      document.body.appendChild(tape);
+      setTimeout(() => tape.remove(), 3600);
     }
 
-
-    // ===========================================
-    //  BALLOONS SCATTER (Fly Away after 5s)
-    // ===========================================
-    function scheduleBalloonScatter() {
-      setTimeout(() => {
-        const container = document.getElementById('balloons-container');
-        if (container) {
-          container.classList.add('scatter');
-          setTimeout(() => container.remove(), 2500);
-        }
-      }, 5000);
+    function startCheerTapes() {
+      // Immediate festive burst
+      for (let i = 0; i < 16; i++) {
+        setTimeout(spawnCheerTape, i * 60);
+      }
+      // Continuously keep party streamers falling across the landing page
+      setInterval(() => {
+        spawnCheerTape();
+      }, 220);
     }
+
+    // Balloons permanently float around Alhaji Med's portrait (never scattered or removed)
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
         setTimeout(typeGreeting, 350);
         startCheerTapes();
-        scheduleBalloonScatter();
       });
     } else {
       setTimeout(typeGreeting, 350);
       startCheerTapes();
-      scheduleBalloonScatter();
     }
 
 
@@ -1442,51 +1419,71 @@
     }
 
 
+
     // ===========================================
     //  BACKGROUND MUSIC (Asake)
     // ===========================================
     const music = document.getElementById('bg-music');
     const playerBar = document.getElementById('music-player-bar');
     const playBtn = document.getElementById('music-control-btn');
-    const musicTitle = document.getElementById('music-title');
     let musicPlaying = false;
 
-    function toggleMusic() {
-      if (musicPlaying) {
-        music.pause();
-        playerBar.classList.remove('playing');
-        playBtn.textContent = '▶';
-        musicPlaying = false;
-      } else {
-        const playPromise = music.play();
-        if (playPromise !== undefined) {
-          playPromise.then(() => {
-            playerBar.classList.add('playing');
-            playBtn.textContent = '⏸';
-            musicPlaying = true;
-          }).catch(error => {
-            // Local file not detected yet in music/ folder
-            alert("🎵 To play your Asake track:\n\n1. Drop your song into the 'music/' folder (name it mcbh.mp3 or asake.mp3)\nOR\n2. Click the folder icon 📂 on the player to select the MP3 from your computer directly!");
-            document.getElementById('audio-file-picker').click();
-          });
-        }
+    // Keep UI strictly synchronized with audio playback
+    music.addEventListener('play', () => {
+      musicPlaying = true;
+      playerBar.classList.add('playing');
+      playBtn.textContent = '⏸';
+    });
+
+    music.addEventListener('pause', () => {
+      musicPlaying = false;
+      playerBar.classList.remove('playing');
+      playBtn.textContent = '▶';
+    });
+
+    function playAudio() {
+      const promise = music.play();
+      if (promise !== undefined) {
+        promise.then(() => {
+          musicPlaying = true;
+          playerBar.classList.add('playing');
+          playBtn.textContent = '⏸';
+        }).catch((err) => {
+          // Browser awaiting user gesture
+          console.log("Autoplay waiting for user gesture:", err);
+        });
       }
     }
 
-    function handleUserAudio(event) {
-      const file = event.target.files[0];
-      if (file) {
-        const fileURL = URL.createObjectURL(file);
-        music.src = fileURL;
-        const cleanName = file.name.replace(/\.[^/.]+$/, "").substring(0, 22);
-        musicTitle.textContent = cleanName;
-        music.play().then(() => {
-          playerBar.classList.add('playing');
-          playBtn.textContent = '⏸';
-          musicPlaying = true;
-        }).catch(() => {});
+    function toggleMusic() {
+      if (music.paused) {
+        playAudio();
+      } else {
+        music.pause();
       }
     }
+
+    // Attempt direct autoplay on load
+    playAudio();
+    window.addEventListener('load', playAudio);
+    document.addEventListener('DOMContentLoaded', playAudio);
+
+    // Passive fallback: if the browser blocks raw unmuted autoplay, start quietly on the first touch/click
+    const userEvents = ['pointerdown', 'mousedown', 'touchstart', 'touchend', 'click', 'keydown'];
+    const triggerAutoplayOnInteraction = () => {
+      if (music.paused) {
+        playAudio();
+      }
+      userEvents.forEach(evt => {
+        window.removeEventListener(evt, triggerAutoplayOnInteraction);
+        document.removeEventListener(evt, triggerAutoplayOnInteraction);
+      });
+    };
+
+    userEvents.forEach(evt => {
+      window.addEventListener(evt, triggerAutoplayOnInteraction, { passive: true });
+      document.addEventListener(evt, triggerAutoplayOnInteraction, { passive: true });
+    });
   </script>
 
 </body>
