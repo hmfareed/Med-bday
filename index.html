@@ -572,66 +572,57 @@
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 1.2rem;
-      max-width: 900px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.4rem;
+      max-width: 1050px;
       width: 100%;
     }
 
     .gallery-card {
       position: relative;
-      aspect-ratio: 1;
-      border-radius: 14px;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(0, 136, 255, 0.1);
+      border: 1px solid rgba(0, 136, 255, 0.2);
       cursor: pointer;
-      transition: all 0.4s;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       background: rgba(255, 255, 255, 0.02);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
     }
 
     .gallery-card:hover {
-      transform: scale(1.04);
-      border-color: #9b59ff;
-      box-shadow: 0 0 30px rgba(155, 89, 255, 0.2);
+      transform: translateY(-6px) scale(1.02);
+      border-color: #00e5ff;
+      box-shadow: 0 12px 35px rgba(0, 136, 255, 0.35), 0 0 20px rgba(0, 229, 255, 0.2);
     }
 
     .gallery-card img {
       width: 100%; height: 100%;
       object-fit: cover;
+      transition: transform 0.5s ease;
     }
 
-    .gallery-card .placeholder {
-      width: 100%; height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, rgba(0,136,255,0.05), rgba(0,230,118,0.05));
-      color: #555;
-      font-size: 0.8rem;
-      gap: 0.5rem;
+    .gallery-card:hover img {
+      transform: scale(1.06);
     }
-
-    .gallery-card .placeholder .icon { font-size: 2.5rem; }
 
     .gallery-card .caption {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      padding: 0.8rem;
-      background: linear-gradient(transparent, rgba(0,0,0,0.85));
-      font-size: 0.8rem;
-      color: #ccc;
+      padding: 1.5rem 1rem 0.9rem;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.6) 60%, transparent 100%);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #ffffff;
       opacity: 0;
-      transition: opacity 0.3s;
+      transform: translateY(6px);
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
     }
 
-    .gallery-card:hover .caption { opacity: 1; }
-
-    .gallery-hint {
-      margin-top: 2rem;
-      color: #555;
-      font-size: 0.8rem;
-      text-align: center;
+    .gallery-card:hover .caption {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ======================================
@@ -1017,7 +1008,7 @@
 
         <div class="hero-image-card">
           <img src="photos/pic1.jpg" alt="Alhaji Med" class="hero-portrait" />
-          <div class="hero-image-badge">👑 Birthday King</div>
+          <div class="hero-image-badge">👑 Birthday Boyyyyyyyy</div>
         </div>
       </div>
     </div>
@@ -1061,7 +1052,6 @@
     <div class="gallery-grid" id="gallery-grid">
       <!-- Photos will be loaded from the photos/ folder -->
     </div>
-    <p class="gallery-hint">💡 Add your photos to the <code>photos/</code> folder and list them in the script below!</p>
   </section>
 
   <!-- ============================
@@ -1126,8 +1116,13 @@
 
     // Add your photos here! Put image files in a "photos/" folder.
     const PHOTOS = [
-      { src: 'photos/pic1.jpg', caption: 'The birthday king 👑' },
-      { src: 'photos/pic2.jpg', caption: 'Fresh & clean 🔥' },
+      { src: 'photos/pic1.jpg', caption: 'The Birthday King 👑' },
+      { src: 'photos/pic2.jpg', caption: 'Fresh & Clean 🔥' },
+      { src: 'photos/pic3.jpg', caption: 'Chill Vibes in the Water 🌊' },
+      { src: 'photos/pic4.jpg', caption: 'Heart of a Lion 🦁❤️' },
+      { src: 'photos/pic5.jpg', caption: 'Effortless Drip 🌿' },
+      { src: 'photos/pic6.jpg', caption: 'Golden Aura ✨' },
+      { src: 'photos/pic7.jpg', caption: 'Pure Class & Royalty 👑' },
     ];
 
     // Add/edit your "reasons" or wishes here
